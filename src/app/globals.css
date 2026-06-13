@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eff9ff;
+  --foreground: #334155;
 }
 
 @theme inline {
@@ -12,15 +12,55 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #bae6fd;
+  color: #0f172a;
+}
+
+.sky-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.86), transparent 26rem),
+    radial-gradient(circle at 88% 12%, rgba(254, 205, 211, 0.45), transparent 22rem),
+    linear-gradient(180deg, #bae6fd 0%, #e0f2fe 34%, #f8fbff 70%, #ffffff 100%);
+}
+
+.glass-card {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.64);
+  box-shadow: 0 24px 70px rgba(80, 146, 190, 0.18);
+  backdrop-filter: blur(20px);
+}
+
+.float-hover {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.float-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 82px rgba(80, 146, 190, 0.25);
+}
+
+.cloud-drift {
+  animation: cloud-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(20px, -10px, 0);
+  }
 }
